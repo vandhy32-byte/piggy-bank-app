@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Piggy Bank App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6fb;
+      text-align: center;
+      padding: 40px;
+    }
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px;
+      width: 80%;
+      font-size: 16px;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h1>🐷 Piggy Bank</h1>
+  <h2>Balance: $<span id="balance">0.00</span></h2>
+
+  <input type="number" id="amount" placeholder="Enter amount">
+  <button onclick="addMoney()">Add Money</button>
+  <button onclick="withdrawMoney()">Withdraw</button>
+</div>
+
+<script>
+  let balance = Number(localStorage.getItem("balance")) || 0;
+
+  document.getElementById("balance").innerText = balance.toFixed(2);
+
+  function addMoney() {
+    let amt = Number(document.getElementById("amount").value);
+    balance += amt;
+    saveAndUpdate();
+  }
+
+  function withdrawMoney() {
+    let amt = Number(document.getElementById("amount").value);
+    if (amt <= balance) {
+      balance -= amt;
+    } else {
+      alert("Not enough money!");
+    }
+    saveAndUpdate();
+  }
+
+  function saveAndUpdate() {
+    localStorage.setItem("balance", balance);
+    document.getElementById("balance").innerText = balance.toFixed(2);
+    document.getElementById("amount").value = "";
+  }
+</script>
